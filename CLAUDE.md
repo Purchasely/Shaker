@@ -69,7 +69,7 @@ In-repo, see also [`docs/INTEGRATION_GUIDE.md`](docs/INTEGRATION_GUIDE.md) and [
 
 ### Verified SDK APIs (v6, from actual SDK inspection)
 
-**Android SDK 6.0.0-beta2 (mavenLocal, from ../Android fix/presentation_builder):**
+**Android SDK v6 (Maven, version in `android/gradle/libs.versions.toml`):**
 - Init DSL: `Purchasely { context(...); apiKey(...); runningMode(...); stores(...); onInitialized { error -> } }`
 - Presentation: `PLYPresentation { placementId("...") }` → `prepared.preload()` (suspend, throws) →
   `presentation.display(activity)` (non-suspend, returns `PLYPresentationSession`; `session.await()`
@@ -80,7 +80,7 @@ In-repo, see also [`docs/INTEGRATION_GUIDE.md`](docs/INTEGRATION_GUIDE.md) and [
   `subscriptionData.data.subscriptionStatus?.isExpired()` (nullable + function)
 - `setUserAttribute(key, value)` / `incrementUserAttribute(key)`
 
-**iOS SDK v6 (local SPM package → ../.worktrees/ios-develop):**
+**iOS SDK v6 (Swift package, version in `ios/project.yml`):**
 - Init builder: `Purchasely.apiKey("...").appUserId(...).runningMode(...).logLevel(...).start { error in }`
   — ⚠️ v6 default runningMode is `.observer` (was `.full` in v5): always set it explicitly
 - Presentation: `PLYPresentationBuilder.from(placementId:).contentId(...).onClose{}.onDismissed{outcome}`
